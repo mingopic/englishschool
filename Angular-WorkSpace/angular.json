@@ -38,11 +38,7 @@
     },
     "principal": {
       "projectType": "application",
-      "schematics": {
-        "@schematics/angular:component": {
-          "style": "scss"
-        }
-      },
+      "schematics": {},
       "root": "projects/principal",
       "sourceRoot": "projects/principal/src",
       "prefix": "app",
@@ -57,7 +53,6 @@
               "zone.js"
             ],
             "tsConfig": "projects/principal/tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
             "assets": [
               {
                 "glob": "**/*",
@@ -65,9 +60,16 @@
               }
             ],
             "styles": [
-              "projects/principal/src/styles.scss"
+              "node_modules/primeicons/primeicons.css",
+              "node_modules/ngx-spinner/animations/ball-clip-rotate.css",
+              "@angular/material/prebuilt-themes/azure-blue.css",
+              "projects/principal/src/styles.scss",
+              "node_modules/bootstrap/dist/css/bootstrap.css",
+              "node_modules/@fortawesome/fontawesome-free/css/all.css"
             ],
-            "scripts": []
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -124,6 +126,7 @@
               }
             ],
             "styles": [
+              "@angular/material/prebuilt-themes/azure-blue.css",
               "projects/principal/src/styles.scss"
             ],
             "scripts": []
