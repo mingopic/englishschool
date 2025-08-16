@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { DraganddropModule } from 'draganddrop';
 
@@ -5,6 +6,7 @@ import { DraganddropModule } from 'draganddrop';
   declarations: [
   ],
   imports: [
+    CommonModule,
     DraganddropModule
   ],
 })

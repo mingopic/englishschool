@@ -3,11 +3,13 @@
 {
   "compileOnSave": false,
   "compilerOptions": {
+    "baseUrl": "./projects/principal/src",
     "outDir": "./dist/out-tsc",
     "paths": {
       "draganddrop": [
-        "./dist/draganddrop"
-      ]
+        "../../draganddrop/src/public-api.ts"
+      ],
+      "@app/*": ["app/*"]
     },
     "strict": true,
     "noImplicitOverride": true,

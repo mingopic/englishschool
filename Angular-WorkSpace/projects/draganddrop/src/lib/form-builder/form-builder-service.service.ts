@@ -1,16 +1,16 @@
 import { Injectable } from '@angular/core';
-import { ButtonInterface } from '@app/shared/drag-drop-content/interfaces/button.interface';
-import { CheckboxInterface } from '@app/shared/drag-drop-content/interfaces/checkbox.interface';
-import { ElementInterface } from '@app/shared/drag-drop-content/interfaces/element.interface';
-import { FormDesignInterface } from '@app/shared/drag-drop-content/interfaces/form-design.interface';
-import { InputInterface } from '@app/shared/drag-drop-content/interfaces/input.interface';
-import { MultipleSelectInterface } from '@app/shared/drag-drop-content/interfaces/multiple-select.interface';
-import { PictureInterface } from '@app/shared/drag-drop-content/interfaces/picture.interface';
-import { SeparatorInterface } from '@app/shared/drag-drop-content/interfaces/separator.interface';
-import { SocialInterface } from '@app/shared/drag-drop-content/interfaces/social.interface';
-import { SpacerInterface } from '@app/shared/drag-drop-content/interfaces/spacer.interface';
-import { TextInterface } from '@app/shared/drag-drop-content/interfaces/text.interface';
-import { UploaderInterface } from '@app/shared/drag-drop-content/interfaces/uploader.interface';
+import { ButtonInterface } from '../shared/drag-drop-content/interfaces/button.interface';
+import { CheckboxInterface } from '../shared/drag-drop-content/interfaces/checkbox.interface';
+import { ElementInterface } from '../shared/drag-drop-content/interfaces/element.interface';
+import { FormDesignInterface } from '../shared/drag-drop-content/interfaces/form-design.interface';
+import { InputInterface } from '../shared/drag-drop-content/interfaces/input.interface';
+import { MultipleSelectInterface } from '../shared/drag-drop-content/interfaces/multiple-select.interface';
+import { PictureInterface } from '../shared/drag-drop-content/interfaces/picture.interface';
+import { SeparatorInterface } from '../shared/drag-drop-content/interfaces/separator.interface';
+import { SocialInterface } from '../shared/drag-drop-content/interfaces/social.interface';
+import { SpacerInterface } from '../shared/drag-drop-content/interfaces/spacer.interface';
+import { TextInterface } from '../shared/drag-drop-content/interfaces/text.interface';
+import { UploaderInterface } from '../shared/drag-drop-content/interfaces/uploader.interface';
 
 @Injectable({
   providedIn: 'root',

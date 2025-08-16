@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewContainerRef, Input } from '@angular/core';
+import { Component, Input, OnInit, ViewContainerRef } from '@angular/core';
 import color from 'color';
 
 @Component({

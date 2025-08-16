@@ -10,15 +10,15 @@ import { UUID } from 'angular2-uuid';
 import * as _ from 'lodash';
 import { NgbModal, NgbPopover } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateService } from '@ngx-translate/core';
-import { ConfirmationModalComponent } from '@app/shared/confirmation-modal/confirmation-modal.component';
-import { PreviewHtmlComponent } from '@app/shared/preview-html/preview-html.component';
-import socialIcons from '@app/shared/drag-drop-content/elements/social-property/social-icons';
+import { ConfirmationModalComponent } from '../shared/confirmation-modal/confirmation-modal.component';
+import { PreviewHtmlComponent } from '../shared/preview-html/preview-html.component';
+import socialIcons from '../shared/drag-drop-content/elements/social-property/social-icons';
 import { GeneratedCodeModalComponent } from './generated-code-modal/generated-code-modal.component';
 import { FormBuilderService } from './form-builder-service.service';
-import { I18nService } from '@app/shared/i18n.service';
-import { ComponentSettingInterface } from '@app/shared/drag-drop-content/interfaces/component-setting.interface';
-import { FormInterface } from '@app/shared/drag-drop-content/interfaces/form.interface';
-import { ElementInterface } from '@app/shared/drag-drop-content/interfaces/element.interface';
+import { I18nService } from '../shared/i18n.service';
+import { ComponentSettingInterface } from '../shared/drag-drop-content/interfaces/component-setting.interface';
+import { FormInterface } from '../shared/drag-drop-content/interfaces/form.interface';
+import { ElementInterface } from '../shared/drag-drop-content/interfaces/element.interface';
 
 @Component({
   selector: 'app-form-builder',
