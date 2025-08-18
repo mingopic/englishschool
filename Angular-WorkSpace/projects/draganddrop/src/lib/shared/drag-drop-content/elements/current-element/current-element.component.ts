@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, ViewContainerRef } from '@angular/core';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-current-element',
