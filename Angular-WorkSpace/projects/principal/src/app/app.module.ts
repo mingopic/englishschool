@@ -4,7 +4,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
+import { HttpClient, HttpClientModule, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { RouterModule } from '@angular/router';
@@ -41,8 +41,6 @@ export function HttpLoaderFactory(http: HttpClient) {
 
 import localEs from '@angular/common/locales/es'
 import { registerLocaleData } from '@angular/common';
-import { IconField } from "primeng/iconfield";
-import { InputIcon } from "primeng/inputicon";
 import { DraganddropModule } from 'draganddrop';
 registerLocaleData(localEs, 'es')
 
@@ -91,9 +89,7 @@ registerLocaleData(localEs, 'es')
             }
         }),
         MatTabsModule,
-        NgbModule,
-        IconField,
-        InputIcon
+        NgbModule
     ], providers: [
         { provide: LOCALE_ID, useValue: 'es' },
         { provide: LocationStrategy, useClass: HashLocationStrategy },

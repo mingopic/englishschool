@@ -1,24 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output, OnChanges, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BrowserModule } from '@angular/platform-browser';
 import { Task } from '@app/core/models/task';
-import { Unit } from '@app/core/models/unit';
 import { MessageService } from 'primeng/api';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputTextModule } from 'primeng/inputtext';
 import { TableModule } from 'primeng/table';
 import { DraganddropModule } from "draganddrop";
-
-function getFromCache<T>(key: string, fallback: T): T {
-  const data = localStorage.getItem(key);
-  return data ? JSON.parse(data) : fallback;
-}
-
-function setToCache<T>(key: string, value: T) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
+import { Leason } from '@app/core/models/leason';
 
 @Component({
   selector: 'app-tasks-list',
@@ -29,7 +19,7 @@ function setToCache<T>(key: string, value: T) {
   styleUrls: ['./tasks-list.component.scss']
 })
 export class TasksListComponent implements OnChanges {
-  @Input() unit!: Unit | null;
+  @Input() leason!: Leason | null;
   @Input() tasks: Task[] = [];
   @Output() addTask = new EventEmitter<void>();
   @Output() editTask = new EventEmitter<number>();
@@ -44,14 +34,14 @@ export class TasksListComponent implements OnChanges {
   }
 
   selectedQuizTask: Task | null = null;
-  selectedUnitTasks: Task[] = [];
+  selectedLeasonTasks: Task[] = [];
   newTask: Task = {
     taskId: 0,
-    unitId: 0,
+    leasonId: 0,
     name: '',
     description: '',
     active: true,
-    createdDate: new Date(),
+    insertedDate: new Date(),
     quizContentJson: '',
     isQuiz: false
   };
@@ -61,7 +51,7 @@ export class TasksListComponent implements OnChanges {
   showQuizBuilderModal = false;
 
   ngOnChanges(changes: SimpleChanges) {
-    if (changes['unit'] || changes['tasks']) {
+    if (changes['leason'] || changes['tasks']) {
       this.filterTasks();
     }
   }
@@ -69,7 +59,7 @@ export class TasksListComponent implements OnChanges {
   filterTasks() {
     const term = this.searchTerm.trim().toLowerCase();
     this.filteredTasks = this.tasks.filter(task =>
-      task.unitId === this.unit?.unitId &&
+      task.leasonId === this.leason?.leasonId &&
       (task.name.toLowerCase().includes(term) ||
       task.description.toLowerCase().includes(term))
     );
@@ -92,7 +82,7 @@ export class TasksListComponent implements OnChanges {
 
   onViewTasks(unitId: number) {
     // Filtra las tareas de la unidad seleccionada
-    this.selectedUnitTasks = this.tasks.filter(task => task.unitId === unitId);
+    this.selectedLeasonTasks = this.tasks.filter(task => task.leasonId === unitId);
     this.showTasksModal = true;
   }
 

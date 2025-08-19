@@ -1,0 +1,73 @@
+<div class="container-fluid p-0">
+  <!-- Muestra el título del libro -->
+  <h4 *ngIf="unit" style="text-align: center;">Lecciones de: {{ unit.name }}</h4>
+  <div class="row mb-2">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+      <button class="btn btn-secondary mb-3" style="margin-left: 10px;"  (click)="back.emit()">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i> Volver a unidades
+      </button>
+      <button class="btn btn-primary mb-3" style="margin-right: 15px" (click)="addLeason.emit()">
+        <i class="fa fa-th" aria-hidden="true"></i> Agregar lección
+      </button>
+    </div>
+  </div>
+  <div class="card m-3 shadow">
+    <p-table 
+      [value]="filteredLeasons" 
+      [paginator]="true" 
+      currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+      [rows]="10" 
+      [rowsPerPageOptions]="[10,25,50]" 
+      [globalFilterFields]="['name', 'description']"
+      [tableStyle]="{'min-width':'35rem'}"
+       class="card">
+      <ng-template pTemplate="caption">
+        <div class="flex">
+          <p-iconfield iconPosition="right" class="ml-auto">
+                <p-inputicon>
+                    <i class="pi pi-search"></i>
+                </p-inputicon>
+                <input
+                    pInputText
+                    type="text"
+                    [(ngModel)]="searchTerm"
+                    (input)="filterLeasons()"
+                    placeholder="Buscar lecciones..."
+                />
+            </p-iconfield>
+        </div>
+      </ng-template>
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-leason>
+        <tr>
+          <td class="text-truncate" [title]="leason.name">
+              {{ leason.name.length > 100 ? (leason.name | slice:0:100) + '...' : leason.name }}
+            </td>
+            <td class="text-truncate" [title]="leason.description">
+              {{ leason.description.length > 200 ? (leason.description | slice:0:200) + '...' : leason.description }}
+            </td>
+          <td>
+            <button class="btn btn-primary btn-sm me-2" (click)="viewTasks.emit(leason.unitId)">
+                <i class="fa-solid fa-list"></i> Ver tareas/quiz
+              </button>
+              <button class="btn btn-secondary btn-sm" (click)="editLeason.emit(leason.unitId)">
+                <i class="fa-solid fa-pen-to-square"></i> Editar
+              </button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredLeasons.length === 0">
+          <td colspan="3" class="text-center text-muted" style="height:200px; vertical-align:middle;">
+            No se encontraron lecciones.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+</div>

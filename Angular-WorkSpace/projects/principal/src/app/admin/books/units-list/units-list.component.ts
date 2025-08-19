@@ -22,7 +22,7 @@ export class UnitsListComponent {
   @Output() back = new EventEmitter<void>();
   @Output() editUnit = new EventEmitter<number>();
   @Output() addUnit = new EventEmitter<void>();
-  @Output() viewTasks = new EventEmitter<number>();
+  @Output() viewLeasons = new EventEmitter<number>();
 
   searchTerm: string = '';
   filteredUnits: Unit[] = [];
@@ -42,13 +42,4 @@ export class UnitsListComponent {
       );
     }
   }
-}
-
-function getFromCache<T>(key: string, fallback: T): T {
-  const data = localStorage.getItem(key);
-  return data ? JSON.parse(data) : fallback;
-}
-
-function setToCache<T>(key: string, value: T) {
-  localStorage.setItem(key, JSON.stringify(value));
 }
